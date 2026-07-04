@@ -85,3 +85,7 @@ python app.py
 - Save liked recipes (stored in browser localStorage)
 - Firebase email & Google authentication
 - Upload recipe form (client-side demo; Flask backend available for persistence)
+
+## Picture
+<img width="1202" height="630" alt="recipe" src="https://github.com/user-attachments/assets/14f0e122-71d1-44b6-987f-c7538dc6743e" />
+
