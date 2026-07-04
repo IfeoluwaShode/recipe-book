@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RecipeBook | Discover Recipes</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <nav class="site-nav">
+      <div class="site-nav__inner">
+        <a href="index.html" class="site-logo">
+          <span class="site-logo__icon">🍳</span>
+          Recipe<span class="site-logo__accent">Book</span>
+        </a>
+        <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
+          <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+        <ul class="site-nav__links">
+          <li><a href="index.html" class="active">Home</a></li>
+          <li><a href="pages/liked.html">Liked Recipes</a></li>
+          <li><a href="pages/upload.html">Upload Recipe</a></li>
+          <li><a href="pages/login.html">Login</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <section class="hero">
+      <div class="hero__inner container initial" id="pageContainer">
+        <span class="hero__badge">✨ Ad-free recipe discovery</span>
+        <h1 class="hero__title">Where every craving finds its answer</h1>
+        <p class="hero__subtitle">
+          Search thousands of recipes, save your favorites, and share your own creations with the community.
+        </p>
+        <form id="searchForm" class="search-form">
+          <input type="text" placeholder="Search for pasta, chicken, dessert..." aria-label="Search recipes" />
+          <button type="submit" aria-label="Search">
+            <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <circle cx="11" cy="11" r="7"/>
+              <path d="M20 20l-4-4"/>
+            </svg>
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <main class="main-content">
+      <div class="search-result"></div>
+    </main>
+
+    <footer class="site-footer">
+      <p>&copy; 2026 RecipeBook. All rights reserved.</p>
+    </footer>
+
+    <script src="js/nav.js"></script>
+    <script type="module" src="js/search.js"></script>
+  </body>
+</html>

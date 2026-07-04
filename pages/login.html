@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login — RecipeBook</title>
+    <link rel="stylesheet" href="../css/style.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/notyf@3/notyf.min.css" />
+  </head>
+  <body class="auth-page">
+    <nav class="site-nav">
+      <div class="site-nav__inner">
+        <a href="../index.html" class="site-logo">
+          <span class="site-logo__icon">🍳</span>
+          Recipe<span class="site-logo__accent">Book</span>
+        </a>
+        <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
+          <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+        <ul class="site-nav__links">
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="login.html" class="active">Login</a></li>
+          <li><a href="signup.html">Sign Up</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <main class="auth-main">
+      <section class="auth-card">
+        <h1 class="auth-card__title">Welcome back to <span>RecipeBook</span></h1>
+        <form id="form">
+          <div class="form-field">
+            <label for="username">Email</label>
+            <input type="email" id="username" name="email" placeholder="you@example.com" required />
+          </div>
+          <div class="form-field">
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" placeholder="••••••••" required />
+          </div>
+          <button type="submit" class="auth-submit" id="submit-btn">
+            <span class="submit-text">Log in</span>
+            <div class="spinner hidden"></div>
+          </button>
+
+          <div class="auth-divider">or</div>
+
+          <button type="button" class="btn-google" id="google-btn">
+            <img src="https://www.svgrepo.com/show/475656/google-color.svg" alt="" loading="lazy" />
+            Continue with Google
+          </button>
+
+          <p class="auth-footer-text">
+            Don't have an account? <a href="signup.html">Sign up</a>
+          </p>
+        </form>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>&copy; 2026 RecipeBook. All rights reserved.</p>
+    </footer>
+
+    <script src="../js/nav.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/notyf@3/notyf.min.js"></script>
+    <script type="module">
+      import { login, loginWithGoogle } from "../js/firebase.js";
+
+      const notyf = new Notyf();
+      const form = document.querySelector("#form");
+      const username = document.querySelector("#username");
+      const password = document.querySelector("#password");
+      const buttonText = document.querySelector(".submit-text");
+      const loader = document.querySelector(".spinner");
+
+      const load = () => {
+        buttonText.classList.add("hidden");
+        loader.classList.remove("hidden");
+      };
+
+      const stopLoad = () => {
+        buttonText.classList.remove("hidden");
+        loader.classList.add("hidden");
+      };
+
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        load();
+
+        login({ email: username.value, password: password.value })
+          .then((userCredential) => {
+            const user = userCredential.user;
+            notyf.success(`Welcome back, ${user.displayName || "chef"}!`);
+            setTimeout(() => { window.location.href = "../index.html"; }, 1500);
+          })
+          .catch((error) => {
+            if (error.code === "auth/invalid-login-credentials") {
+              return notyf.error("Invalid email or password.");
+            }
+            notyf.error(error.message);
+          })
+          .finally(stopLoad);
+      });
+
+      document.querySelector("#google-btn").addEventListener("click", () => {
+        loginWithGoogle()
+          .then((result) => {
+            notyf.success(`Welcome, ${result.user.displayName}!`);
+            setTimeout(() => { window.location.href = "../index.html"; }, 1500);
+          })
+          .catch((error) => notyf.error(error.message));
+      });
+    </script>
+  </body>
+</html>
